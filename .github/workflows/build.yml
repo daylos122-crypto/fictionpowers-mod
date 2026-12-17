@@ -12,7 +12,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract mod ZIP and configure Forge Maven
+      - name: Extract mod ZIP and prepare Gradle files
         run: |
           sudo apt-get update -y
           sudo apt-get install -y unzip gradle
@@ -41,7 +41,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build JAR with Gradle
-        run: gradle build --no-daemon
+        run: gradle build --no-daemon --stacktrace
 
       - name: Upload Mod JAR Artifact
         uses: actions/upload-artifact@v4
